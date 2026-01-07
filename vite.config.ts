@@ -5,7 +5,11 @@ import { componentTagger } from "lovable-tagger";
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
-  base: mode === "development" ? "/" : "/hariharans_protfolio/",
+  base: process.env.VERCEL
+    ? "/"
+    : mode === "development"
+      ? "/"
+      : "/hariharans_protfolio/",
   server: {
     host: "::",
     port: 8080,
